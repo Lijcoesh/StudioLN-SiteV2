@@ -19,7 +19,7 @@ studioln.nl {
 		header /assets/* Cache-Control "public, max-age=31536000, immutable"
 		# Alleen de routes van de app (src/Config/navigation.ts) krijgen index.html.
 		# De rest is een bestand of een echte 404, geen "soft 404" met status 200.
-		@route path / /werkwijze /prijzen /projecten /over-mij /contact /privacy
+		@route path / /werkwijze /prijzen /over-mij /contact /privacy
 		# index.html steeds opnieuw ophalen, zodat een nieuwe versie direct te zien is
 		header @route Cache-Control "no-cache"
 		rewrite @route /index.html

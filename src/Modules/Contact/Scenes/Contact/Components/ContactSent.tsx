@@ -6,7 +6,7 @@ import { makeStyles } from 'tss-react/mui';
 import { graphite, navy, text, white } from 'src/colors';
 import Seam from 'src/Components/Seam/Seam';
 import { contactFormText } from 'src/Config/contactForm';
-import { paths } from 'src/Config/navigation';
+import { paths, projectsEnabled } from 'src/Config/navigation';
 import type { ContactValues } from 'src/Modules/Contact/Scenes/Contact/Hooks/useContactForm';
 import { fabricShadowLight } from 'src/Theme/shadow';
 
@@ -157,13 +157,15 @@ export default function ContactSent(props: IProps) {
                     </Link>
                     .
                 </Typography>
-                <Typography>
-                    {t.browse}{' '}
-                    <Link component={RouterLink} to={paths.projects}>
-                        {t.browseLink}
-                    </Link>
-                    .
-                </Typography>
+                {projectsEnabled && (
+                    <Typography>
+                        {t.browse}{' '}
+                        <Link component={RouterLink} to={paths.projects}>
+                            {t.browseLink}
+                        </Link>
+                        .
+                    </Typography>
+                )}
             </Box>
         </>
     );
